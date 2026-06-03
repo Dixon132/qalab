@@ -1,0 +1,55 @@
+/* ── Variables CSS Enterprise ───────────────────────────────────── */
+:root {
+  --bg-white: #FFFFFF;
+  --bg-gray-50: #F9FAFB;
+  --bg-gray-100: #F3F4F6;
+
+  --color-primary: #1D4ED8;
+  --color-primary-light: #EFF6FF;
+  --color-text: #111827;
+  --color-text-muted: #6B7280;
+  --color-border: #E5E7EB;
+
+  /* Estado PENDING */
+  --state-pending-bg: #F3F4F6;
+  --state-pending-text: #374151;
+  /* Estado RUNNING */
+  --state-running-bg: #EFF6FF;
+  --state-running-text: #1D4ED8;
+  /* Estado PASSED */
+  --state-passed-bg: #F0FDF4;
+  --state-passed-text: #15803D;
+  /* Estado FAILED */
+  --state-failed-bg: #FEF2F2;
+  --state-failed-text: #DC2626;
+  /* Estado CANCELLED */
+  --state-cancelled-bg: #F9FAFB;
+  --state-cancelled-text: #9CA3AF;
+
+  --sidebar-width: 220px;
+  --topbar-height: 52px;
+  --border-radius: 0;
+  --font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* ── Reset ─────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-radius: var(--border-radius) !important;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-white);
+  color: var(--color-text);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}

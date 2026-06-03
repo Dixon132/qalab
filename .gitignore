@@ -1,0 +1,52 @@
+# Dependencias
+node_modules/
+
+# Build outputs
+dist/
+dist-electron/
+electron-dist/
+build/
+*.js.map
+
+# Environment variables (contiene credenciales)
+.env
+.env.local
+.env.*.local
+
+# Prisma
+qa-lab/backend/prisma/migrations/
+
+# Storage (archivos subidos en runtime)
+qa-lab/storage/correspondencia/*
+qa-lab/storage/documentos/*
+!qa-lab/storage/correspondencia/.gitkeep
+!qa-lab/storage/documentos/.gitkeep
+
+# Reports generados
+qa-lab/reports/*
+!qa-lab/reports/.gitkeep
+
+# History snapshots
+qa-lab/history/*
+!qa-lab/history/.gitkeep
+
+# Coverage
+coverage/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+
+# TypeScript cache
+*.tsbuildinfo

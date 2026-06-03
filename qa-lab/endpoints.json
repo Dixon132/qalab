@@ -1,0 +1,314 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/usuarios/auth/login"
+  },
+  {
+    "method": "POST",
+    "path": "/api/usuarios/auth/signup"
+  },
+  {
+    "method": "POST",
+    "path": "/api/usuarios/auth/me"
+  },
+  {
+    "method": "POST",
+    "path": "/api/usuarios/auth/campo/login"
+  },
+  {
+    "method": "GET",
+    "path": "/api/usuarios/usuario/"
+  },
+  {
+    "method": "GET",
+    "path": "/api/usuarios/usuario/simple"
+  },
+  {
+    "method": "GET",
+    "path": "/api/usuarios/usuario/:id"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/usuarios/usuario/:id"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/usuarios/usuario/:id/desactivar"
+  },
+  {
+    "method": "POST",
+    "path": "/api/usuarios/usuario/:id/activar"
+  },
+  {
+    "method": "GET",
+    "path": "/api/usuarios/roles/"
+  },
+  {
+    "method": "POST",
+    "path": "/api/usuarios/roles/"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/usuarios/roles/update/:id"
+  },
+  {
+    "method": "GET",
+    "path": "/api/colegiados/colegiado/"
+  },
+  {
+    "method": "POST",
+    "path": "/api/colegiados/colegiado/"
+  },
+  {
+    "method": "GET",
+    "path": "/api/colegiados/colegiado/getSimple"
+  },
+  {
+    "method": "GET",
+    "path": "/api/colegiados/colegiado/getInvitados"
+  },
+  {
+    "method": "GET",
+    "path": "/api/colegiados/colegiado/getOne/:id"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/colegiados/colegiado/update/:id"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/colegiados/colegiado/:id"
+  },
+  {
+    "method": "GET",
+    "path": "/api/colegiados/colegiado/report/summary"
+  },
+  {
+    "method": "GET",
+    "path": "/api/colegiados/colegiado/:id/report"
+  },
+  {
+    "method": "GET",
+    "path": "/api/colegiados/documentos/:id"
+  },
+  {
+    "method": "POST",
+    "path": "/api/colegiados/documentos/:id"
+  },
+  {
+    "method": "GET",
+    "path": "/api/colegiados/documentos/ver/:id"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/colegiados/documentos/update/:id"
+  },
+  {
+    "method": "GET",
+    "path": "/api/colegiados/pagos/:id"
+  },
+  {
+    "method": "POST",
+    "path": "/api/colegiados/pagos/:id"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/colegiados/pagos/update/:id"
+  },
+  {
+    "method": "GET",
+    "path": "/api/colegiados/invitados/"
+  },
+  {
+    "method": "POST",
+    "path": "/api/colegiados/invitados/"
+  },
+  {
+    "method": "GET",
+    "path": "/api/colegiados/pasantes/"
+  },
+  {
+    "method": "POST",
+    "path": "/api/colegiados/pasantes/"
+  },
+  {
+    "method": "GET",
+    "path": "/api/correspondencia/crsp/"
+  },
+  {
+    "method": "POST",
+    "path": "/api/correspondencia/crsp/"
+  },
+  {
+    "method": "GET",
+    "path": "/api/correspondencia/crsp/getAll"
+  },
+  {
+    "method": "GET",
+    "path": "/api/correspondencia/crsp/getContenido/:id"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/correspondencia/crsp/marcarVisto/:id"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/correspondencia/crsp/eliminar/:id"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/correspondencia/crsp/cambiarEstado/:id"
+  },
+  {
+    "method": "GET",
+    "path": "/api/correspondencia/crsp/ver/:id"
+  },
+  {
+    "method": "GET",
+    "path": "/api/correspondencia/crsp/report"
+  },
+  {
+    "method": "GET",
+    "path": "/api/ac-sociales/ac-social/"
+  },
+  {
+    "method": "POST",
+    "path": "/api/ac-sociales/ac-social/create"
+  },
+  {
+    "method": "GET",
+    "path": "/api/ac-sociales/ac-social/detalles/:id"
+  },
+  {
+    "method": "GET",
+    "path": "/api/ac-sociales/ac-social/:id"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/ac-sociales/ac-social/update/:id"
+  },
+  {
+    "method": "POST",
+    "path": "/api/ac-sociales/ac-social/asignarColegiado"
+  },
+  {
+    "method": "POST",
+    "path": "/api/ac-sociales/ac-social/asignarPasante"
+  },
+  {
+    "method": "GET",
+    "path": "/api/ac-sociales/ac-social/usuario/:rol/:id"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/ac-sociales/ac-social/asignacion/:id/entrada"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/ac-sociales/ac-social/asignacion/:id/salida"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/ac-sociales/ac-social/asignacion/:id/meta"
+  },
+  {
+    "method": "GET",
+    "path": "/api/ac-sociales/convenios/"
+  },
+  {
+    "method": "POST",
+    "path": "/api/ac-sociales/convenios/"
+  },
+  {
+    "method": "GET",
+    "path": "/api/ac-institucionales/ac-ins/"
+  },
+  {
+    "method": "POST",
+    "path": "/api/ac-institucionales/ac-ins/"
+  },
+  {
+    "method": "GET",
+    "path": "/api/ac-institucionales/ac-ins/:id"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/ac-institucionales/ac-ins/:id"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/ac-institucionales/ac-ins/:id/estado"
+  },
+  {
+    "method": "POST",
+    "path": "/api/ac-institucionales/ac-ins/registrarColegiado"
+  },
+  {
+    "method": "GET",
+    "path": "/api/ac-institucionales/ac-ins/getRegistros/:id"
+  },
+  {
+    "method": "GET",
+    "path": "/api/ac-institucionales/ac-ins/getAsistencias/:id"
+  },
+  {
+    "method": "POST",
+    "path": "/api/ac-institucionales/ac-ins/createAsistencia"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/ac-institucionales/ac-ins/deleteAsistencia/:id"
+  },
+  {
+    "method": "GET",
+    "path": "/api/ac-institucionales/ac-ins/registro/:id/certificado"
+  },
+  {
+    "method": "GET",
+    "path": "/api/ac-institucionales/ac-ins/usuario/:id"
+  },
+  {
+    "method": "GET",
+    "path": "/api/financiero/tesoreria/presupuestos"
+  },
+  {
+    "method": "POST",
+    "path": "/api/financiero/tesoreria/presupuestos"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/financiero/tesoreria/presupuestos/:id"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/financiero/tesoreria/presupuestos/:id"
+  },
+  {
+    "method": "GET",
+    "path": "/api/financiero/tesoreria/presupuestos/:id/movimientos"
+  },
+  {
+    "method": "POST",
+    "path": "/api/financiero/tesoreria/movimientos"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/financiero/tesoreria/movimientos/:id"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/financiero/tesoreria/movimientos/:id"
+  },
+  {
+    "method": "GET",
+    "path": "/api/financiero/tesoreria/report"
+  },
+  {
+    "method": "GET",
+    "path": "/api/financiero/tesoreria/reportMovimiento"
+  },
+  {
+    "method": "GET",
+    "path": "/api/auditorias/"
+  }
+]
