@@ -17,6 +17,7 @@ import auditoriaRoutes from './modules/auditoria/auditoria.routes'
 import documentosRoutes from './modules/documentos/documentos.routes'
 import reportesRoutes from './modules/reportes/reportes.routes'
 import motorQaRoutes from './modules/motor-qa/motor-qa.routes'
+import uxTestingRoutes from './modules/ux-testing/ux-testing.routes'
 
 // ── URL-temporal file serving ────────────────────────────────────────────────
 import { verificarUrlTemporal } from './helpers/url-temporal'
@@ -88,6 +89,9 @@ export function createApp(): Application {
 
     // ── Motor QA (Req 15.3, 16.1, 16.5, 16.8) ────────────────────────────────────
     app.use('/api/qa', motorQaRoutes)
+
+    // ── UX Testing ────────────────────────────────────────────────────────────────
+    app.use('/api/ux-testing', uxTestingRoutes)
 
     // ── Endpoint de archivos temporales (Req 11.2, 12.2) ─────────────────────────
     // GET /api/files/serve?token=<jwt> — verifica URL temporal y sirve el archivo

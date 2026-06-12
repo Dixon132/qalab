@@ -28,6 +28,12 @@ export default function MainLayout() {
           >
             Historial
           </NavLink>
+          <NavLink
+            to="/ux-testing"
+            className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
+          >
+            UX Testing
+          </NavLink>
         </nav>
         <button
           onClick={handleLogout}

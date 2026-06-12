@@ -45,7 +45,7 @@ async function llamarOllama(prompt: string): Promise<string> {
             }
         )
         req.on('error', reject)
-        req.setTimeout(30000, () => { req.destroy(); reject(new Error('Timeout: Ollama tardó más de 30s')) })
+        req.setTimeout(120000, () => { req.destroy(); reject(new Error('Timeout: Ollama tardó más de 30s')) })
         req.write(body)
         req.end()
     })

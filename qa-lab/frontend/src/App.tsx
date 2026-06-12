@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-route
 import MainLayout from './layouts/MainLayout'
 import DashboardPage from './pages/DashboardPage'
 import HistorialPage from './pages/HistorialPage'
+import UxTestingPage from './pages/UxTestingPage'
 import ErrorRolPage from './pages/ErrorRolPage'
 import LoginPage from './pages/LoginPage'
 
@@ -102,6 +103,7 @@ export default function App() {
           <Route element={isLoggedIn ? <MainLayout /> : <Navigate to="/login" replace />}>
             <Route path="/" element={<DashboardPage />} />
             <Route path="/historial" element={<HistorialPage />} />
+            <Route path="/ux-testing" element={<UxTestingPage />} />
           </Route>
           <Route path="/error-rol" element={<ErrorRolPage />} />
           <Route path="*" element={<Navigate to={isLoggedIn ? '/' : '/login'} replace />} />

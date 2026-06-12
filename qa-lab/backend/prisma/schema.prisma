@@ -391,3 +391,28 @@ model qa_settings {
   valor       String  @db.VarChar(500)
   descripcion String?
 }
+
+// ============================================================
+// UX TESTING MODELS
+// ============================================================
+
+model ux_test_scenarios {
+  id         Int                  @id @default(autoincrement())
+  name       String               @db.VarChar(200)
+  base_url   String               @db.VarChar(500)
+  paths      String               @db.Text
+  active     Boolean              @default(true)
+  createdAt  DateTime             @default(now())
+  updatedAt  DateTime             @updatedAt
+  executions ux_test_executions[]
+}
+
+model ux_test_executions {
+  id          Int                @id @default(autoincrement())
+  scenarioId  Int
+  status      String             @db.VarChar(20)
+  results     String             @db.Text
+  startedAt   DateTime           @default(now())
+  completedAt DateTime?
+  scenario    ux_test_scenarios  @relation(fields: [scenarioId], references: [id], onDelete: Cascade)
+}
