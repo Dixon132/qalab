@@ -6,7 +6,7 @@ interface TabIAProps {
   execution: QaExecution
 }
 
-interface OllamaStatus {
+interface AIStatus {
   disponible: boolean
   modelo: string
   error?: string
@@ -33,7 +33,7 @@ function TypewriterText({ text }: { text: string }) {
 }
 
 export function TabIA({ execution }: TabIAProps) {
-  const [status, setStatus] = useState<OllamaStatus | null>(null)
+  const [status, setStatus] = useState<AIStatus | null>(null)
   const [analisis, setAnalisis] = useState<string | null>(null)
   const [loadingAnalisis, setLoadingAnalisis] = useState(false)
   const [chatMessages, setChatMessages] = useState<{ role: 'user' | 'ia'; text: string }[]>([])
@@ -41,11 +41,11 @@ export function TabIA({ execution }: TabIAProps) {
   const [loadingChat, setLoadingChat] = useState(false)
   const chatEndRef = useRef<HTMLDivElement>(null)
 
-  // Check Ollama status on mount
+  // Check OpenAI status on mount
   useEffect(() => {
-    apiClient.get<OllamaStatus>('/api/qa/ia/status')
+    apiClient.get<AIStatus>('/api/qa/ia/status')
       .then(r => setStatus(r.data))
-      .catch(() => setStatus({ disponible: false, modelo: 'llama3.2', error: 'No se pudo conectar con Ollama' }))
+      .catch(() => setStatus({ disponible: false, modelo: 'gpt-4o-mini', error: 'No se pudo conectar con la API de IA' }))
   }, [])
 
   // Scroll chat to bottom
@@ -62,7 +62,7 @@ export function TabIA({ execution }: TabIAProps) {
       )
       setAnalisis(r.data.analisis)
     } catch {
-      setAnalisis('Error al conectar con la IA. Verificá que Ollama esté corriendo.')
+      setAnalisis('Error al conectar con la IA. Verificá que la OPENAI_API_KEY esté configurada.')
     } finally {
       setLoadingAnalisis(false)
     }
@@ -96,16 +96,15 @@ export function TabIA({ execution }: TabIAProps) {
           padding: '12px 16px', marginBottom: 16,
         }}>
           <div style={{ fontWeight: 700, fontSize: 13, color: '#854D0E', marginBottom: 4 }}>
-            ⚠ Ollama no disponible
+            ⚠ IA no disponible
           </div>
           <div style={{ fontSize: 12, color: '#92400E' }}>{status.error}</div>
         </div>
         <div style={{ fontSize: 12, color: '#6B7280', lineHeight: 1.8 }}>
           <strong>Para activar la IA:</strong><br />
-          1. Descargá Ollama: <code style={{ background: '#F3F4F6', padding: '1px 6px' }}>https://ollama.com</code><br />
-          2. En una terminal: <code style={{ background: '#F3F4F6', padding: '1px 6px' }}>ollama pull llama3.2</code><br />
-          3. Ollama queda corriendo en background automáticamente<br />
-          4. Recargá esta pestaña
+          Agregá tu clave de OpenAI en el archivo <code style={{ background: '#F3F4F6', padding: '1px 6px' }}>.env</code>:<br />
+          <code style={{ background: '#F3F4F6', padding: '1px 6px' }}>OPENAI_API_KEY=sk-...</code><br />
+          Luego reiniciá el servidor backend.
         </div>
       </div>
     )
@@ -123,7 +122,7 @@ export function TabIA({ execution }: TabIAProps) {
           padding: '6px 12px',
         }}>
           <span style={{ width: 8, height: 8, background: '#15803D', display: 'inline-block' }} />
-          IA local activa — Modelo: <strong>{status.modelo}</strong>
+          ChatGPT activo — Modelo: <strong>{status.modelo}</strong>
         </div>
       )}
 

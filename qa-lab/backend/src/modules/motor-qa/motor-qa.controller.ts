@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from 'express'
 import motorQaService from './motor-qa.service'
-import { analizarEjecucion, preguntarSobreEjecucion, verificarOllama, ContextoEjecucion } from './ia-analisis.service'
+import { analizarEjecucion, preguntarSobreEjecucion, verificarOpenAI, ContextoEjecucion } from './ia-analisis.service'
 import { generarReporteEjecucion } from './reporte-qa.service'
 import prisma from '../../database/prisma.client'
 
@@ -70,10 +70,10 @@ export class MotorQaController {
         }
     }
 
-    /** GET /api/qa/ia/status — check if Ollama is available */
+    /** GET /api/qa/ia/status — check if OpenAI API is configured */
     async iaStatus(_req: Request, res: Response, next: NextFunction): Promise<void> {
         try {
-            const status = await verificarOllama()
+            const status = await verificarOpenAI()
             res.json(status)
         } catch (e) { next(e) }
     }

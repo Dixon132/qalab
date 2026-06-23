@@ -1,33 +1,35 @@
-import http from 'http'
+import https from 'https'
 
 /**
- * Servicio de análisis IA usando Ollama (modelo local).
- * Ollama debe estar corriendo en http://localhost:11434
- * Instalar: https://ollama.com → ollama pull llama3.2 (o mistral)
+ * Servicio de análisis IA usando OpenAI (gpt-4o-mini).
+ * Requiere OPENAI_API_KEY en el archivo .env
  */
 
-const OLLAMA_HOST = 'localhost'
-const OLLAMA_PORT = 11434
-const OLLAMA_MODEL = process.env.OLLAMA_MODEL ?? 'mistral'
+const OPENAI_MODEL = process.env.OPENAI_MODEL ?? 'gpt-4o-mini'
+const OPENAI_API_KEY = process.env.OPENAI_API_KEY ?? ''
 
-/** Sends a prompt to Ollama and returns the response text */
-async function llamarOllama(prompt: string): Promise<string> {
+/** Sends messages to OpenAI Chat Completions and returns the response text */
+async function llamarOpenAI(systemPrompt: string, userPrompt: string): Promise<string> {
     return new Promise((resolve, reject) => {
         const body = JSON.stringify({
-            model: OLLAMA_MODEL,
-            prompt,
-            stream: false,
-            options: { temperature: 0.3, num_predict: 512 },
+            model: OPENAI_MODEL,
+            messages: [
+                { role: 'system', content: systemPrompt },
+                { role: 'user', content: userPrompt },
+            ],
+            temperature: 0.3,
+            max_tokens: 600,
         })
 
-        const req = http.request(
+        const req = https.request(
             {
-                hostname: OLLAMA_HOST,
-                port: OLLAMA_PORT,
-                path: '/api/generate',
+                hostname: 'api.openai.com',
+                port: 443,
+                path: '/v1/chat/completions',
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${OPENAI_API_KEY}`,
                     'Content-Length': Buffer.byteLength(body),
                 },
             },
@@ -37,15 +39,19 @@ async function llamarOllama(prompt: string): Promise<string> {
                 res.on('end', () => {
                     try {
                         const json = JSON.parse(data)
-                        resolve(json.response ?? 'Sin respuesta del modelo')
+                        if (json.error) {
+                            reject(new Error(`OpenAI error: ${json.error.message}`))
+                            return
+                        }
+                        resolve(json.choices?.[0]?.message?.content ?? 'Sin respuesta del modelo')
                     } catch {
-                        reject(new Error('Respuesta inválida de Ollama'))
+                        reject(new Error('Respuesta inválida de OpenAI'))
                     }
                 })
             }
         )
         req.on('error', reject)
-        req.setTimeout(120000, () => { req.destroy(); reject(new Error('Timeout: Ollama tardó más de 30s')) })
+        req.setTimeout(60000, () => { req.destroy(); reject(new Error('Timeout: OpenAI tardó más de 60s')) })
         req.write(body)
         req.end()
     })
@@ -111,9 +117,7 @@ ${logsErrores}
 /** Generates an automatic analysis of the execution */
 export async function analizarEjecucion(ctx: ContextoEjecucion): Promise<string> {
     const contexto = buildContexto(ctx)
-    const prompt = `${buildSystemPrompt()}
-
-Aquí están los resultados de una ejecución de pruebas QA:
+    const userPrompt = `Aquí están los resultados de una ejecución de pruebas QA:
 
 ${contexto}
 
@@ -121,9 +125,9 @@ Por favor proporciona:
 1. Un resumen ejecutivo de qué pasó
 2. Si hay fallos, qué los causó y qué revisar
 3. Una evaluación del rendimiento (tiempos, CPU, RAM)
-4. Conclusión general (¿el sistema está saludable?)
-`
-    return llamarOllama(prompt)
+4. Conclusión general (¿el sistema está saludable?)`
+
+    return llamarOpenAI(buildSystemPrompt(), userPrompt)
 }
 
 /** Answers a specific question about an execution */
@@ -132,9 +136,7 @@ export async function preguntarSobreEjecucion(
     pregunta: string
 ): Promise<string> {
     const contexto = buildContexto(ctx)
-    const prompt = `${buildSystemPrompt()}
-
-Contexto de la ejecución de pruebas:
+    const userPrompt = `Contexto de la ejecución de pruebas:
 
 ${contexto}
 
@@ -142,29 +144,54 @@ Pregunta del usuario: ${pregunta}
 
 Responde basándote únicamente en los datos de la ejecución proporcionados.`
 
-    return llamarOllama(prompt)
+    return llamarOpenAI(buildSystemPrompt(), userPrompt)
 }
 
-/** Checks if Ollama is available */
-export async function verificarOllama(): Promise<{ disponible: boolean; modelo: string; error?: string }> {
+/** Checks if OpenAI API is configured and reachable */
+export async function verificarOpenAI(): Promise<{ disponible: boolean; modelo: string; error?: string }> {
+    if (!OPENAI_API_KEY || OPENAI_API_KEY === 'your-openai-api-key-here') {
+        return {
+            disponible: false,
+            modelo: OPENAI_MODEL,
+            error: 'OPENAI_API_KEY no configurada. Agregala en el archivo .env'
+        }
+    }
+
+    // Quick connectivity check — list models endpoint
     try {
-        const response = await new Promise<string>((resolve, reject) => {
-            const req = http.request(
-                { hostname: OLLAMA_HOST, port: OLLAMA_PORT, path: '/api/tags', method: 'GET' },
+        const ok = await new Promise<boolean>((resolve) => {
+            const req = https.request(
+                {
+                    hostname: 'api.openai.com',
+                    port: 443,
+                    path: '/v1/models',
+                    method: 'GET',
+                    headers: { 'Authorization': `Bearer ${OPENAI_API_KEY}` },
+                },
                 res => {
                     let d = ''
                     res.on('data', c => d += c)
-                    res.on('end', () => resolve(d))
+                    res.on('end', () => {
+                        try {
+                            const json = JSON.parse(d)
+                            resolve(!json.error)
+                        } catch {
+                            resolve(false)
+                        }
+                    })
                 }
             )
-            req.on('error', reject)
-            req.setTimeout(3000, () => { req.destroy(); reject(new Error('timeout')) })
+            req.on('error', () => resolve(false))
+            req.setTimeout(5000, () => { req.destroy(); resolve(false) })
             req.end()
         })
-        const json = JSON.parse(response)
-        const modelos = (json.models ?? []).map((m: { name: string }) => m.name)
-        return { disponible: true, modelo: OLLAMA_MODEL, error: modelos.length === 0 ? `No hay modelos instalados. Ejecuta: ollama pull ${OLLAMA_MODEL}` : undefined }
+
+        if (ok) {
+            return { disponible: true, modelo: OPENAI_MODEL }
+        } else {
+            return { disponible: false, modelo: OPENAI_MODEL, error: 'API Key inválida o sin acceso a OpenAI' }
+        }
     } catch {
-        return { disponible: false, modelo: OLLAMA_MODEL, error: `Ollama no está corriendo. Instalá desde https://ollama.com y ejecuta: ollama pull ${OLLAMA_MODEL}` }
+        return { disponible: false, modelo: OPENAI_MODEL, error: 'No se pudo conectar con api.openai.com' }
     }
 }
